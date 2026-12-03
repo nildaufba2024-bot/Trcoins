@@ -1,6 +1,6 @@
 # TR COINS
 
-Cópia independente da última matriz aprovada da Escobar Coins, com identidade TR COINS e navegação de aplicativo em cinco telas: Início, Coins, DMEs, Serviços e Suporte. O simulador e seus 30 registros históricos são compartilhados entre Início e Coins. As 25 fichas de DME preservam seus IDs, dados e imagens locais.
+Cópia independente da última matriz aprovada da Escobar Coins, com identidade TR COINS e navegação de aplicativo em cinco telas: Início, Coins, DMEs, Serviços e Suporte. Início abre com o vídeo enviado para a TR COINS e encaminha às outras telas. O simulador fica em Coins com seus 30 registros históricos. As 25 fichas de DME preservam IDs, dados e imagens locais.
 
 ## Prévia local
 
@@ -10,6 +10,8 @@ Cópia independente da última matriz aprovada da Escobar Coins, com identidade 
 4. `npm run start -- --port 3107`
 
 Os preços exibidos são históricos da matriz e não constituem oferta atual da TR COINS. O canal de atendimento permanece sem link externo até `TR_WHATSAPP` ser configurado. Não há pagamento real. A indexação fica desativada por padrão.
+
+O vídeo de abertura reproduz automaticamente sem áudio, pode ser pausado e tem imagem de reserva. As variantes MP4 de 540 × 960 e 720 × 1280 foram recortadas do arquivo fornecido até antes da frase comercial não confirmada; o original completo permanece preservado localmente em `research/video/` e fora do Git. A interface respeita a preferência de movimento reduzido.
 
 O PWA possui manifesto, ícones, barra de navegação fixa e service worker. O cache armazena somente recursos estáticos próprios e a tela de contingência offline. Páginas, preços, dados pessoais e imagens de cartas não são colocados em cache pelo service worker. A instalação exige HTTPS ou `localhost`; no Chrome/Edge use a opção **Instalar app** e no Safari iOS use **Adicionar à Tela de Início**.
 
@@ -21,6 +23,6 @@ Os arquivos mestres e as versões anteriores da Escobar Coins permanecem fora de
 
 ## Verificação
 
-`npm test`, `npm run typecheck` e `npm run build` verificam a lógica, os tipos e a compilação. `python tests/e2e.py` testa as 31 rotas em sete larguras, o simulador, as cinco telas, a busca de DME, o service worker e a contingência offline contra um servidor local na porta 3107. O teste de navegador depende da instalação local do Playwright existente neste workspace.
+`npm test`, `npm run typecheck` e `npm run build` verificam a lógica, os tipos e a compilação. `python scripts/run_local_regression.py` testa as 31 rotas em sete larguras, o simulador, as cinco telas, a busca de DME, o service worker e a contingência offline. `python scripts/homologate_mobile.py` verifica as sete resoluções mobile solicitadas, de 320 × 568 a 430 × 932. Os testes de navegador dependem da instalação local do Playwright existente neste workspace.
 
-Nenhum remoto Git ou implantação de produção foi configurado.
+Nenhuma implantação de produção foi realizada.

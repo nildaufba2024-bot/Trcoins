@@ -57,7 +57,7 @@ with sync_playwright() as playwright:
             response = page.goto(BASE + route, wait_until="domcontentloaded")
             assert response and response.status == 200, (width, route, response.status if response else None)
             ready_selector = {
-                "/": ".hero-panel", "/coins": ".simulator-panel", "/dmes": ".catalog-grid",
+                "/": ".home-video-stage", "/coins": ".simulator-panel", "/dmes": ".catalog-grid",
                 "/servicos": ".service-grid", "/suporte": ".faq-list", "/privacidade": ".privacy-copy",
             }.get(route, ".dme-detail-layout")
             page.locator(ready_selector).wait_for(state="visible")
@@ -100,7 +100,8 @@ with sync_playwright() as playwright:
 
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE + "/", wait_until="load")
-    page.locator(".hero-panel").wait_for(state="visible")
+    page.locator(".home-video-stage").wait_for(state="visible")
+    assert page.locator(".home-video-stage video[autoplay][muted][loop][playsinline]").count() == 1
     assert page.locator(".simulator-panel").count() == 0
     assert page.locator(".home-destination-list a").count() == 3
     page.locator(".home-destination-primary").click()

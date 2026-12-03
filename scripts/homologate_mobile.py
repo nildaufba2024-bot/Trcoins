@@ -49,6 +49,11 @@ def check_page(page, width, height, route, standalone=False):
         assert page.locator(".simulator-panel").count() == 0
         assert page.locator(".home-destination-list a").count() == 3
         assert page.locator(".home-destination-primary").get_attribute("href") == "/coins"
+        video = page.locator(".home-video-stage video")
+        assert video.count() == 1
+        assert video.get_attribute("autoplay") is not None and video.get_attribute("muted") is not None
+        assert video.get_attribute("playsinline") is not None
+        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-opening-540.mp4')")
     elif route == "/coins":
         assert page.locator(".simulator-panel").count() == 1
         for selector in (".segmented button", ".method", ".quantity-step", ".quick-amounts button", ".quote-button"):
@@ -83,14 +88,43 @@ with sync_playwright() as playwright:
             report["checks"] += 1
             if (width, height) in ((320, 568), (390, 844), (430, 932)) and route in ("/", "/coins", "/dmes"):
                 name = f"{route.strip('/') or 'inicio'}-{width}x{height}"
+                if route == "/":
+                    page.locator(".home-video-stage video").evaluate("v => { v.currentTime = 3.5; }")
+                    page.wait_for_timeout(250)
                 page.screenshot(path=str(CAPTURES / f"{name}-tela.png"))
                 page.screenshot(path=str(CAPTURES / f"{name}-completa.png"), full_page=True)
                 report["captures"].append(name)
+                if route == "/" and width == 390:
+                    page.locator(".home-video-stage video").evaluate("v => { v.currentTime = 5.4; }")
+                    page.wait_for_timeout(250)
+                    page.screenshot(path=str(CAPTURES / "inicio-390x844-marca.png"))
+                    report["captures"].append("inicio-390x844-marca")
                 if route == "/dmes":
                     page.evaluate("window.scrollTo(0, document.querySelector('.catalog-card').getBoundingClientRect().top + window.scrollY - 128)")
                     page.wait_for_timeout(80)
                     page.locator(".catalog-card").first.screenshot(path=str(CAPTURES / f"{name}-primeiro-card.png"))
         context.close()
+
+    context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.goto(BASE + "/", wait_until="load")
+    video = page.locator(".home-video-stage video")
+    page.wait_for_function("document.querySelector('.home-video-stage video').currentTime > 0.2")
+    assert video.evaluate("v => !v.paused && v.muted")
+    page.get_by_role("button", name="Pausar vídeo").click()
+    assert video.evaluate("v => v.paused")
+    page.get_by_role("button", name="Reproduzir vídeo").click()
+    page.wait_for_function("!document.querySelector('.home-video-stage video').paused")
+    report["videoPlayback"] = "autoplay muted, pause, resume"
+    context.close()
+
+    context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(BASE + "/", wait_until="load")
+    page.wait_for_function("document.querySelector('.home-video-stage video').paused")
+    report["reducedMotion"] = "paused"
+    context.close()
 
     # Chromium app window checks the viewport, manifest and service worker without browser chrome.
     app_browser = playwright.chromium.launch(headless=True, args=[f"--app={BASE}/"])
