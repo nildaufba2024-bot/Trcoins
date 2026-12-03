@@ -17,6 +17,34 @@ export function lookupHistoricalPrice(platform: Platform, method: Method, amount
   return history.get(`${platform}|${method}|${amount}`) ?? null;
 }
 
+export function historicalPriceForAmount(platform: Platform, method: Method, amount: number): { total: string; proportional: boolean } | null {
+  if (!Number.isInteger(amount) || amount < amounts[0] || amount > amounts[amounts.length - 1]) return null;
+  const recorded = lookupHistoricalPrice(platform, method, amount);
+  if (recorded) return { total: recorded, proportional: false };
+  const base = lookupHistoricalPrice(platform, method, 100_000);
+  if (!base) return null;
+  const baseCents = Math.round(Number(base.replace(/[^\d,]/g, "").replace(",", ".")) * 100);
+  if (!Number.isFinite(baseCents)) return null;
+  const cents = Math.round(baseCents * amount / 100_000);
+  return { total: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cents / 100), proportional: true };
+}
+
+export function amountToSliderPosition(amount: number): number {
+  if (amount <= amounts[0]) return 0;
+  if (amount >= amounts[amounts.length - 1]) return amounts.length - 1;
+  const upper = amounts.findIndex((value) => value >= amount);
+  if (amounts[upper] === amount) return upper;
+  const lower = upper - 1;
+  return lower + (amount - amounts[lower]) / (amounts[upper] - amounts[lower]);
+}
+
+export function sliderPositionToAmount(position: number): number {
+  const clamped = Math.max(0, Math.min(amounts.length - 1, position));
+  const lower = Math.floor(clamped);
+  if (lower >= amounts.length - 1) return amounts[amounts.length - 1];
+  return Math.round(amounts[lower] + (amounts[lower + 1] - amounts[lower]) * (clamped - lower));
+}
+
 export function formatCoins(amount: number): string {
   return amount.toLocaleString("pt-BR");
 }

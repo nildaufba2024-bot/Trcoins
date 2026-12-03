@@ -2,7 +2,7 @@
 .segmented { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .quantity-control-row { display:grid; grid-template-columns:42px minmax(0,1fr) 42px; gap:5px; align-items:stretch; }
 .quantity-control-row .quantity-input-wrap { min-width:0; }
-.quantity-step { display:grid; place-items:center; border:1px solid #d4af37; border-radius:10px; background:linear-gradient(150deg,#4a3512,#100e09 85%); color:#ffd700; font-size:29px; font-weight:500; line-height:1; cursor:pointer; text-shadow:0 0 12px #ffd70091; }
+.quantity-step { display:grid; place-items:center; border:1px solid #d4af37; border-radius:10px; background:linear-gradient(150deg,#4a3512,#100e09 85%); color:#ffd700; font-size:29px; font-weight:500; line-height:1; cursor:pointer; text-shadow:0 0 12px #ffd70091; touch-action:manipulation; user-select:none; }
 .quantity-step:disabled { opacity:.4; cursor:default; }
 .quantity-step:not(:disabled):hover { background:#604713; }
 .quantity-step:focus-visible { outline:2px solid #ffd700; outline-offset:2px; }
