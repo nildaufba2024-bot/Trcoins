@@ -20,9 +20,10 @@ DMES = json.loads((ROOT / "src/data/dmes.json").read_text(encoding="utf-8"))
 with (ROOT / "tests/fixtures/pricing-tests.csv").open(encoding="utf-8", newline="") as handle:
     PRICES = list(csv.DictReader(handle))
 WIDTHS = [360, 390, 430, 768, 1024, 1440, 1920]
-assert len(ROUTES) == 28 and len(DMES) == 25 and len(PRICES) == 30
+assert len(ROUTES) == 31 and len(DMES) == 25 and len(PRICES) == 30
 
 report = {"routes": {}, "priceCases": 0, "interactions": [], "consoleErrors": [], "expected404Console": [], "externalRequestsBlocked": [], "failedImages": [], "screenshots": []}
+offline_mode = {"active": False}
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(headless=True)
@@ -40,7 +41,9 @@ with sync_playwright() as playwright:
     def record_console(message):
         if message.type != "error":
             return
-        if page.url.endswith("/dmes/ficha-inexistente") and "status of 404" in message.text:
+        if offline_mode["active"]:
+            report.setdefault("expectedOfflineConsole", []).append(message.text)
+        elif page.url.endswith("/dmes/ficha-inexistente") and "status of 404" in message.text:
             report["expected404Console"].append(message.text)
         else:
             report["consoleErrors"].append(message.text)
@@ -52,7 +55,10 @@ with sync_playwright() as playwright:
         for route in ROUTES:
             response = page.goto(BASE + route, wait_until="domcontentloaded")
             assert response and response.status == 200, (width, route, response.status if response else None)
-            ready_selector = ".hero-panel" if route == "/" else ".catalog-grid" if route == "/dmes" else ".privacy-copy" if route == "/privacidade" else ".dme-detail-layout"
+            ready_selector = {
+                "/": ".hero-panel", "/coins": ".simulator-panel", "/dmes": ".catalog-grid",
+                "/servicos": ".service-grid", "/suporte": ".faq-list", "/privacidade": ".privacy-copy",
+            }.get(route, ".dme-detail-layout")
             page.locator(ready_selector).wait_for(state="visible")
             page.evaluate("""async () => {
               await document.fonts.ready;
@@ -69,13 +75,27 @@ with sync_playwright() as playwright:
             assert status["viewport"] == status["scrollWidth"] == width, (width, route, status)
             assert status["h1"] == 1 and not status["broken"], (width, route, status)
             report["routes"][str(width)][route] = {"status": 200, "height": status["height"]}
-            if width in (390, 1440) and route in ("/", "/dmes", "/dmes/" + DMES[0]["id"], "/privacidade"):
-                name = "home" if route == "/" else "catalogo" if route == "/dmes" else "privacidade" if route == "/privacidade" else "dme-detalhe"
+            if width in (390, 1440) and route in ("/", "/coins", "/dmes", "/servicos", "/suporte", "/dmes/" + DMES[0]["id"], "/privacidade"):
+                names = {"/": "inicio", "/coins": "coins", "/dmes": "dmes", "/servicos": "servicos", "/suporte": "suporte", "/privacidade": "privacidade"}
+                name = names.get(route, "dme-detalhe")
                 path = OUT / f"{name}-{width}-completa.png"
+                page.locator(".bottom-nav").evaluate("element => element.style.visibility = 'hidden'")
                 page.screenshot(path=str(path), full_page=True, animations="disabled")
+                page.locator(".bottom-nav").evaluate("element => element.style.visibility = ''")
                 report["screenshots"].append(str(path.relative_to(ROOT)).replace("\\", "/"))
-                if route == "/":
-                    page.screenshot(path=str(OUT / f"home-{width}-primeira-dobra.png"), animations="disabled")
+                if route in ("/", "/coins", "/dmes", "/servicos", "/suporte"):
+                    page.evaluate("window.scrollTo(0, 0)")
+                    viewport_path = OUT / f"{name}-{width}-tela.png"
+                    page.screenshot(path=str(viewport_path), animations="disabled")
+                    report["screenshots"].append(str(viewport_path.relative_to(ROOT)).replace("\\", "/"))
+            if route in ("/", "/coins", "/dmes", "/servicos", "/suporte"):
+                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                overlap = page.evaluate("""() => {
+                  const content = document.querySelector('main').lastElementChild.getBoundingClientRect();
+                  const nav = document.querySelector('.bottom-nav').getBoundingClientRect();
+                  return Math.round(content.bottom - nav.top);
+                }""")
+                assert overlap <= 1, (width, route, overlap)
 
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE + "/", wait_until="load")
@@ -98,14 +118,16 @@ with sync_playwright() as playwright:
     page.locator("#quantity-slider").fill("2")
     assert page.locator("#quantity-input").input_value() == "1.000.000"
     report["interactions"].append("30 prices, invalid/unquoted amounts, shortcuts and slider")
-    page.locator(".mobile-menu summary").click()
-    assert page.locator(".mobile-menu").get_attribute("open") is not None
-    page.locator('.mobile-menu nav a[href="#duvidas"]').click()
-    assert page.locator(".mobile-menu").get_attribute("open") is None
+    assert page.locator(".bottom-nav a").count() == 5
+    page.locator('.bottom-nav a[href="/suporte"]').click()
+    page.wait_for_url("**/suporte")
+    assert page.locator('.bottom-nav a[href="/suporte"]').get_attribute("aria-current") == "page"
     page.locator(".faq-list summary").first.click()
     assert page.locator(".faq-list details").first.get_attribute("open") is not None
     assert page.locator(".faq-list details").count() == 8
-    report["interactions"].append("mobile menu and FAQ")
+    report["interactions"].append("five-screen bottom navigation and FAQ")
+    page.locator('.bottom-nav a[href="/servicos"]').click()
+    page.wait_for_url("**/servicos")
     page.locator(".service-link").first.click()
     page.wait_for_url("**/atendimento?tipo=partidas")
     page.locator(".contact-preview").wait_for(state="visible")
@@ -128,6 +150,10 @@ with sync_playwright() as playwright:
     page.goto(BASE + "/dmes", wait_until="load")
     page.locator(".catalog-grid").wait_for(state="visible")
     assert page.locator(".catalog-card").count() == 25
+    page.locator("#dme-search").fill("Kerolin")
+    assert page.locator(".catalog-card").count() == 1
+    page.locator("#dme-search").fill("")
+    assert page.locator(".catalog-card").count() == 25
     ids = page.locator(".catalog-card").evaluate_all("nodes => nodes.map(n => n.id)")
     assert ids == [item["id"] for item in DMES]
     page.locator(".catalog-card a").first.click()
@@ -139,12 +165,30 @@ with sync_playwright() as playwright:
     page.wait_for_url("**/atendimento?*")
     page.locator(".contact-preview").wait_for(state="visible")
     assert "tipo=dme" in page.url and DMES[0]["id"] in page.url
-    report["interactions"].append("25 catalog cards and DME detail consultation")
+    report["interactions"].append("25 catalog cards, search and DME detail consultation")
     unknown = page.goto(BASE + "/dmes/ficha-inexistente", wait_until="domcontentloaded")
     assert unknown and unknown.status == 404
     page.locator(".error-main").wait_for(state="visible")
     assert page.locator("h1").count() == 1
     report["interactions"].append("custom 404")
+    page.goto(BASE + "/", wait_until="load")
+    pwa = page.evaluate("""async () => {
+      const registration = await navigator.serviceWorker.ready;
+      const manifest = await fetch('/manifest.webmanifest').then(r => r.json());
+      const cacheNames = await caches.keys();
+      return { scope: registration.scope, manifest, cacheNames };
+    }""")
+    assert pwa["scope"].endswith("/") and pwa["manifest"]["display"] == "standalone"
+    assert pwa["manifest"]["name"] == "TR COINS"
+    assert any(name.startswith("tr-coins-static-") for name in pwa["cacheNames"])
+    offline_mode["active"] = True
+    context.set_offline(True)
+    page.goto(BASE + "/coins", wait_until="domcontentloaded")
+    assert "Você está sem conexão" in page.locator("body").inner_text()
+    assert "R$" not in page.locator("body").inner_text()
+    context.set_offline(False)
+    offline_mode["active"] = False
+    report["interactions"].append("manifest, service worker and price-safe offline screen")
     context.close()
     browser.close()
 

@@ -25,7 +25,7 @@ for name, widths in (("hero-desktop", (960, 1440, 1672)), ("hero-mobile", (480, 
 coin = ASSETS / "gtr" / "source" / "coin-element.png"
 for width in (96, 192):
     for kind, quality in (("WEBP", 84), ("AVIF", 66)):
-        variant(coin, ASSETS / "gtr" / "source" / f"coin-element-{width}.{kind.lower()}", width, kind, quality)
+        variant(coin, ASSETS / "gtr" / "elements" / f"coin-element-{width}.{kind.lower()}", width, kind, quality)
 for width in (384, 768, 1536):
     for kind, quality in (("WEBP", 84), ("AVIF", 66)):
         variant(coin, ASSETS / "gtr" / "elements" / f"coin-element-{width}.{kind.lower()}", width, kind, quality)

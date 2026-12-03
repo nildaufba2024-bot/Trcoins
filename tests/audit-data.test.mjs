@@ -10,10 +10,10 @@ const routes = json("audited-routes.json");
 const dmes = json("dmes.json");
 const prices = json("price-history.json");
 
-test("28 public audited routes retain all 25 DME IDs", () => {
-  assert.equal(routes.length, 28);
-  assert.equal(new Set(routes).size, 28);
-  assert.deepEqual(routes.slice(0, 2), ["/", "/dmes"]);
+test("five app screens and all 25 DME IDs are present", () => {
+  assert.equal(routes.length, 31);
+  assert.equal(new Set(routes).size, 31);
+  assert.deepEqual(routes.slice(0, 5), ["/", "/coins", "/dmes", "/servicos", "/suporte"]);
   assert.equal(routes.at(-1), "/privacidade");
   assert.equal(dmes.length, 25);
   assert.equal(new Set(dmes.map((dme) => dme.id)).size, 25);

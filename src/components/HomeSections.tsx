@@ -8,7 +8,7 @@ export function SectionHeading({ eyebrow, title, description, index }: { eyebrow
 }
 
 export function Hero() {
-  return <div className="hero-panel"><div className="hero-art" role="img" aria-label="Estádio de futebol à noite e moeda personalizada TR COINS" /><div className="hero-copy"><p className="eyebrow eyebrow-light"><span className="eyebrow-rule" /> TR COINS · EA FC 27</p><h1>SEU TIME.<br />SEU JOGO.<br /><em>SUAS COINS.</em></h1><p className="hero-lead">Coins para PS/Xbox e PC. Escolha sua plataforma, o método e a quantidade para conferir o exemplo de valor.</p><div className="hero-buttons"><Link className="button button-lime hero-button" href="#buy">Comprar coins</Link><Link className="button button-ghost" href="#servicos">Conhecer serviços</Link></div></div><div className="hero-facts"><span><Icon name="i-game" /> PS / Xbox e PC</span><span><Icon name="i-card" /> Pagamento a definir</span><span>PRÉVIA LOCAL</span></div></div>;
+  return <div className="hero-panel"><div className="hero-art" role="img" aria-label="Estádio de futebol à noite e moeda personalizada TR COINS" /><div className="hero-copy"><p className="eyebrow eyebrow-light"><span className="eyebrow-rule" /> TR COINS · EA FC 27</p><h1>SEU TIME.<br />SEU JOGO.<br /><em>SUAS COINS.</em></h1><p className="hero-lead">Escolha a plataforma, o método e a quantidade para consultar as opções de coins.</p><div className="hero-buttons"><Link className="button button-lime hero-button" href="/coins">Comprar coins</Link><Link className="button button-ghost" href="/servicos">Ver serviços</Link></div></div><div className="hero-facts"><span><Icon name="i-game" /> PS / Xbox e PC</span><span><Icon name="i-card" /> Valores a confirmar</span><span>PRÉVIA LOCAL</span></div></div>;
 }
 
 export function ProofStrip() {
@@ -22,7 +22,7 @@ const services = [
 ];
 
 export function ServicesSection() {
-  return <section className="shell section-space" id="servicos"><SectionHeading eyebrow="ALÉM DAS COINS" title="Seu próximo objetivo começa aqui." description="Três categorias preservadas na interface. Escopo, condições e orçamento da TR COINS dependem de confirmação." index="01 — SERVIÇOS" /><div className="service-grid">{services.map((service) => <article key={service.number} className={`service-card ${service.art}`}><div className="service-art" role="img" aria-label={service.alt} /><div className="service-content"><span className="service-no">SERVIÇO {service.number}</span><h3>{service.title}</h3><p>{service.description}</p><Link className="service-link" href={`/atendimento?tipo=${service.type}`}>Pedir orçamento <span aria-hidden="true">↗</span></Link></div></article>)}</div></section>;
+  return <section className="shell section-space" id="servicos"><SectionHeading eyebrow="SERVIÇOS" title="Selecione um serviço." description="Partidas, desafios e montagem de DME. Consulte disponibilidade e orçamento antes do pedido." index="01 — SERVIÇOS" /><div className="service-grid">{services.map((service) => <article key={service.number} className={`service-card ${service.art}`}><div className="service-art" role="img" aria-label={service.alt} /><div className="service-content"><span className="service-no">SERVIÇO {service.number}</span><h3>{service.title}</h3><p>{service.description}</p><Link className="service-link" href={`/atendimento?tipo=${service.type}`}>Pedir orçamento <span aria-hidden="true">↗</span></Link></div></article>)}</div></section>;
 }
 
 export function DmeCard({ dme }: { dme: Dme }) {
@@ -40,7 +40,7 @@ const steps = [
 ];
 
 export function ProcessSection() {
-  return <section className="shell section-space process-section" id="como-funciona"><SectionHeading eyebrow="DO SIMULADOR AO PEDIDO" title="Como funciona" description="As etapas abaixo resumem o fluxo observado, sem iniciar compra ou pagamento." index="03 — PROCESSO" /><div className="process-grid">{steps.map((step) => <article key={step.number}><span className="step-mark">{step.number}</span><picture className="process-icon" aria-hidden="true"><source type="image/avif" srcSet={`/assets/gtr/process/${step.name}-512.avif 1x, /assets/gtr/process/${step.name}-1024.avif 2x`} /><img src={`/assets/gtr/process/${step.name}-512.webp`} alt="" width="512" height="341" loading="lazy" /></picture><h3>{step.title}</h3><p>{step.description}</p></article>)}</div><div className="requirements-note"><Icon name="i-shield" /><p>Sniper e Buy Now exigem mercado de transferências liberado e espaços na lista. O método Lance tem requisitos diferentes. Consulte as condições completas antes de pedir.</p></div></section>;
+  return <section className="shell section-space process-section" id="como-funciona"><SectionHeading eyebrow="DO SIMULADOR AO PEDIDO" title="Como funciona" description="Escolha, confira e consulte as condições atuais." index="03 — PROCESSO" /><div className="process-grid">{steps.map((step) => <article key={step.number}><span className="step-mark">{step.number}</span><picture className="process-icon" aria-hidden="true"><source type="image/avif" srcSet={`/assets/gtr/process/${step.name}-512.avif 1x, /assets/gtr/process/${step.name}-1024.avif 2x`} /><img src={`/assets/gtr/process/${step.name}-512.webp`} alt="" width="512" height="341" loading="lazy" /></picture><h3>{step.title}</h3><p>{step.description}</p></article>)}</div><div className="requirements-note"><Icon name="i-shield" /><p>Sniper e Buy Now exigem mercado de transferências liberado e espaços na lista. O método Lance tem requisitos diferentes. Consulte as condições completas antes de pedir.</p></div></section>;
 }
 
 export function CredibilitySection() {
@@ -48,18 +48,18 @@ export function CredibilitySection() {
 }
 
 const questions = [
-  ["Como comprar coins do EA FC 27?", "Escolha plataforma, método e quantidade no simulador. A consulta fica preparada; a operação TR COINS ainda depende da configuração comercial."],
-  ["Quanto custa 1 milhão de coins no EA FC 27?", "O valor varia conforme plataforma e método. Os preços mostrados são históricos da matriz e não constituem oferta TR COINS."],
-  ["Para quais plataformas vocês vendem coins?", "A interface preserva as opções PlayStation, Xbox e PC. A disponibilidade comercial da TR COINS ainda será confirmada."],
-  ["Quais são as formas de pagamento?", "As formas de pagamento da TR COINS ainda não foram cadastradas. Esta prévia não processa pagamentos."],
+  ["Como consultar coins do EA FC 27?", "Escolha plataforma, método e quantidade no simulador. Você poderá consultar o pedido quando o canal comercial estiver configurado."],
+  ["Quanto custa 1 milhão de coins no EA FC 27?", "O valor varia conforme plataforma e método. Os números exibidos são históricos; confirme o valor vigente antes do pedido."],
+  ["Quais plataformas posso selecionar?", "O simulador oferece PS/Xbox e PC. A disponibilidade comercial da TR COINS será confirmada no atendimento."],
+  ["Quais são as formas de pagamento?", "As formas de pagamento ainda não foram confirmadas. Esta prévia não processa pagamentos."],
   ["Qual a diferença entre Sniper, Buy Now e Lance?", "São três métodos com prazos e requisitos distintos. Veja as condições de cada um antes de continuar."],
-  ["Preciso ter o mercado de transferências desbloqueado?", "A interface preserva os requisitos técnicos dos métodos. Confirme as condições operacionais da TR COINS antes de qualquer pedido."],
-  ["Quanto tempo demora a entrega das coins?", "Os prazos da TR COINS ainda não foram definidos. As modalidades exibidas são referências técnicas da interface."],
-  ["Vocês também fazem DMEs?", "A vitrine preserva 25 fichas auditadas. A oferta comercial e os direitos de uso ainda dependem de confirmação."],
+  ["Preciso ter o mercado de transferências desbloqueado?", "Sniper e Buy Now exigem o mercado liberado. Lance tem requisitos diferentes; confira o método no simulador."],
+  ["Quanto tempo demora a entrega das coins?", "O prazo depende do método e da disponibilidade. Confirme a estimativa atual antes de pedir."],
+  ["Vocês também fazem DMEs?", "Consulte as 25 fichas do catálogo. A disponibilidade, o preço vigente e a autorização de uso das imagens serão confirmados antes da oferta."],
 ];
 
 export function FaqSection() {
-  return <section className="shell section-space faq-section" id="duvidas"><SectionHeading eyebrow="RESPOSTAS DIRETAS" title="Perguntas frequentes" description="Os oito temas preservados, com condições da TR COINS pendentes de configuração." index="04 — DÚVIDAS" /><div className="faq-list">{questions.map(([question, answer]) => <details key={question}><summary>{question}<Icon name="i-plus" /></summary><p>{answer}</p></details>)}</div></section>;
+  return <section className="shell section-space faq-section" id="duvidas"><SectionHeading eyebrow="RESPOSTAS DIRETAS" title="Perguntas frequentes" description="Encontre as respostas para consultar coins, DMEs e serviços." index="04 — DÚVIDAS" /><div className="faq-list">{questions.map(([question, answer]) => <details key={question}><summary>{question}<Icon name="i-plus" /></summary><p>{answer}</p></details>)}</div></section>;
 }
 
 export function ContactBanner() {

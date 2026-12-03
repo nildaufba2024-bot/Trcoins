@@ -1,6 +1,6 @@
 # TR COINS
 
-Cópia independente da última matriz aprovada da Escobar Coins. A alteração deste projeto é exclusivamente de identidade: nome, logotipo, cores, artes com a moeda TR e identificadores. O simulador, os dados históricos, os métodos, as rotas e as 25 fichas de DME permanecem na estrutura aprovada.
+Cópia independente da última matriz aprovada da Escobar Coins, com identidade TR COINS e navegação de aplicativo em cinco telas: Início, Coins, DMEs, Serviços e Suporte. O simulador e seus 30 registros históricos são compartilhados entre Início e Coins. As 25 fichas de DME preservam seus IDs, dados e imagens locais.
 
 ## Prévia local
 
@@ -11,6 +11,8 @@ Cópia independente da última matriz aprovada da Escobar Coins. A alteração d
 
 Os preços exibidos são históricos da matriz e não constituem oferta atual da TR COINS. O canal de atendimento permanece sem link externo até `TR_WHATSAPP` ser configurado. Não há pagamento real. A indexação fica desativada por padrão.
 
+O PWA possui manifesto, ícones, barra de navegação fixa e service worker. O cache armazena somente recursos estáticos próprios e a tela de contingência offline. Páginas, preços, dados pessoais e imagens de cartas não são colocados em cache pelo service worker. A instalação exige HTTPS ou `localhost`; no Chrome/Edge use a opção **Instalar app** e no Safari iOS use **Adicionar à Tela de Início**.
+
 ## Recursos e distribuição
 
 As 25 imagens de cartas e o material de pesquisa de origem permanecem apenas nesta cópia local, excluídos do Git por falta de autorização de distribuição comercial comprovada. Assim, uma importação direta do repositório na Vercel exibirá espaços de imagem vazios até que sejam fornecidos recursos autorizados nas mesmas rotas em `public/assets/dmes/`. Não remova nem substitua informações das cartas para suprir essa pendência.
@@ -19,6 +21,6 @@ Os arquivos mestres e as versões anteriores da Escobar Coins permanecem fora de
 
 ## Verificação
 
-`npm test`, `npm run typecheck` e `npm run build` verificam a lógica, os tipos e a compilação. `python tests/e2e.py` testa as 28 rotas em sete larguras, o simulador e as interações contra um servidor local na porta 3107. O teste de navegador depende da instalação local do Playwright existente neste workspace.
+`npm test`, `npm run typecheck` e `npm run build` verificam a lógica, os tipos e a compilação. `python tests/e2e.py` testa as 31 rotas em sete larguras, o simulador, as cinco telas, a busca de DME, o service worker e a contingência offline contra um servidor local na porta 3107. O teste de navegador depende da instalação local do Playwright existente neste workspace.
 
 Nenhum remoto Git ou implantação de produção foi configurado.

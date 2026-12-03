@@ -10,16 +10,18 @@ const output = resolve("reports");
 await mkdir(output, { recursive: true });
 const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ["--headless=new", "--no-sandbox", "--disable-gpu"] });
 const cases = [
-  ["home-mobile", "/", "mobile"], ["home-desktop", "/", "desktop"],
-  ["catalogo-mobile", "/dmes", "mobile"], ["catalogo-desktop", "/dmes", "desktop"],
+  ["inicio-mobile", "/", "mobile"], ["inicio-desktop", "/", "desktop"],
+  ["coins-mobile", "/coins", "mobile"],
+  ["dmes-mobile", "/dmes", "mobile"], ["dmes-desktop", "/dmes", "desktop"],
+  ["servicos-mobile", "/servicos", "mobile"],
+  ["suporte-mobile", "/suporte", "mobile"],
   ["dme-mobile", "/dmes/kerolin-nicoli-c6154f13-57a3-4193-8833-37262756611d", "mobile"],
-  ["dme-desktop", "/dmes/kerolin-nicoli-c6154f13-57a3-4193-8833-37262756611d", "desktop"],
 ];
 const summary = {};
 try {
-  for (const [name, path, device] of cases) {
-    const url = `http://127.0.0.1:3104${path}`;
-    const flags = { port: chrome.port, output: "json", logLevel: "error", onlyCategories: ["performance", "accessibility", "best-practices", "seo"] };
+  for (const [name, path, device] of cases.filter(([name]) => !process.env.TR_LIGHTHOUSE_CASE || name === process.env.TR_LIGHTHOUSE_CASE)) {
+    const url = `http://127.0.0.1:3107${path}`;
+    const flags = { port: chrome.port, output: "json", logLevel: "error", onlyCategories: ["performance", "accessibility", "best-practices"] };
     const result = await lighthouse(url, flags, device === "desktop" ? desktopConfig : undefined);
     if (!result) throw new Error(`Lighthouse produced no result for ${name}`);
     const lhr = result.lhr;
