@@ -8,6 +8,7 @@
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
+    "check:dme-assets": "node scripts/check_dme_assets.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
