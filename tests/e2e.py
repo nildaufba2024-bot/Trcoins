@@ -101,6 +101,11 @@ with sync_playwright() as playwright:
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE + "/", wait_until="load")
     page.locator(".hero-panel").wait_for(state="visible")
+    assert page.locator(".simulator-panel").count() == 0
+    assert page.locator(".home-destination-list a").count() == 3
+    page.locator(".home-destination-primary").click()
+    page.wait_for_url("**/coins")
+    page.locator(".simulator-panel").wait_for(state="visible")
     for row in PRICES:
         page.locator(f'[data-platform="{row["platform"]}"]').click()
         page.locator(f'[data-method="{row["method"]}"]').click()
@@ -147,8 +152,8 @@ with sync_playwright() as playwright:
     page.locator(".contact-preview").wait_for(state="visible")
     assert "/atendimento?tipo=partidas" in page.url
     assert page.locator(".contact-preview").is_visible()
-    page.goto(BASE + "/", wait_until="load")
-    page.locator(".hero-panel").wait_for(state="visible")
+    page.goto(BASE + "/coins", wait_until="load")
+    page.locator(".simulator-panel").wait_for(state="visible")
     page.locator('[data-platform="PC"]').click()
     page.locator('[data-method="Lance"]').click()
     page.locator("#quantity-input").fill("100.000")

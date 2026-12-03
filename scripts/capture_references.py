@@ -24,7 +24,7 @@ with sync_playwright() as playwright:
     for name, route, width, height in views:
         page.set_viewport_size({"width": width, "height": height})
         page.goto(base + route, wait_until="load")
-        page.locator({"dmes": ".catalog-grid", "servicos": ".service-grid", "suporte": ".faq-list", "inicio": ".simulator-panel"}[name]).wait_for(state="visible")
+        page.locator({"dmes": ".catalog-grid", "servicos": ".service-grid", "suporte": ".faq-list", "inicio": ".home-destination-list"}[name]).wait_for(state="visible")
         page.evaluate("""async () => {
           await document.fonts.ready;
           document.querySelectorAll('img').forEach(i => i.loading = 'eager');
