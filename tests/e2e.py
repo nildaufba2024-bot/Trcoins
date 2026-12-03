@@ -104,7 +104,7 @@ with sync_playwright() as playwright:
     assert page.locator(".home-video-stage video[muted][playsinline]").count() == 1
     assert page.locator(".home-video-stage video[autoplay]").count() == 0
     assert page.locator(".simulator-panel").count() == 0
-    assert page.locator(".home-destination-list a").count() == 3
+    assert page.locator(".home-destination-list a").count() == 4
     page.locator(".home-destination-primary").click()
     page.wait_for_url("**/coins")
     page.locator(".simulator-panel").wait_for(state="visible")

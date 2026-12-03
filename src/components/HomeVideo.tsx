@@ -25,7 +25,7 @@ export function HomeVideo() {
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(true);
   const [position, setPosition] = useState(0);
-  const [duration, setDuration] = useState(5.5);
+  const [duration, setDuration] = useState(10);
 
   useEffect(() => {
     const onFullscreenChange = () => {
@@ -71,12 +71,11 @@ export function HomeVideo() {
 
   return <div className={`home-video-stage${started ? " is-started" : ""}${playing ? " is-playing" : ""}`}>
     <div className="home-video-cover" aria-hidden="true">
-      <picture className="home-video-cover-ball"><source type="image/avif" srcSet="/assets/tr-visual-v2/service-matches-640.avif 1x, /assets/tr-visual-v2/service-matches-1000.avif 2x" /><img src="/assets/tr-visual-v2/service-matches-640.webp" alt="" width="640" height="427" /></picture>
-      <picture className="home-video-cover-coin"><source type="image/avif" srcSet="/assets/gtr/elements/coin-element-192.avif" /><img src="/assets/gtr/elements/coin-element-192.webp" alt="" width="192" height="128" /></picture>
-      <div className="home-video-cover-copy"><span className="home-video-cover-game">EA FC <em>27</em></span><strong>SUAS COINS<br />NO <em>EA FC 27</em></strong><span className="home-video-cover-proof"><Icon name="i-game" /> PS/Xbox e PC <Icon name="i-bolt" /> 3 métodos</span></div>
+      <picture className="home-video-cover-ball"><img src="/assets/home-model/video-ball.webp" alt="" width="696" height="744" /></picture>
+      <div className="home-video-cover-copy"><span className="home-video-cover-game"><span className="home-video-cover-ea">EA<br />SPORTS</span><span className="home-video-cover-fc">FC<em>27</em></span></span><strong>SUAS COINS<br />NO <em>EA FC 27</em></strong><span className="home-video-cover-proof"><span><Icon name="i-game" />PS / XBOX e PC</span><span><Icon name="i-bolt" />3 MÉTODOS</span><span><Icon name="i-shield" />SEGURANÇA</span></span></div>
     </div>
     <video ref={videoRef} className="home-video-film" muted={muted} playsInline preload="metadata" poster="/assets/video/tr-coins-home-cover.webp" aria-label="Vídeo horizontal TR COINS" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)} onPlay={() => { setStarted(true); setPlaying(true); }} onPause={() => setPlaying(false)} onEnded={(event) => { event.currentTarget.currentTime = 0; setPosition(0); setPlaying(false); setStarted(false); }}>
-      <source src="/assets/video/tr-coins-new-1280.mp4" type="video/mp4" />
+      <source src="/assets/video/tr-coins-new-10s.mp4" type="video/mp4" />
     </video>
     {!playing && <button className="home-video-play" type="button" onClick={togglePlayback} aria-label="Reproduzir vídeo"><VideoIcon name="play" /></button>}
     <div className="home-video-controls" aria-label="Controles do vídeo">

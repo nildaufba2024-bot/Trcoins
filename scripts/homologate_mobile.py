@@ -47,13 +47,14 @@ def check_page(page, width, height, route, standalone=False):
 
     if route == "/":
         assert page.locator(".simulator-panel").count() == 0
-        assert page.locator(".home-destination-list a").count() == 3
+        assert page.locator(".home-destination-list a").count() == 4
+        assert page.locator(".home-destination-list a").evaluate_all("links => links.map(link => link.getAttribute('href'))") == ["/coins", "/dmes", "/servicos", "/suporte"]
         assert page.locator(".home-destination-primary").get_attribute("href") == "/coins"
         video = page.locator(".home-video-stage video")
         assert video.count() == 1
         assert video.get_attribute("autoplay") is None and video.get_attribute("muted") is not None
         assert video.get_attribute("playsinline") is not None
-        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-new-1280.mp4')")
+        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-new-10s.mp4')")
         assert video.evaluate("v => v.paused")
     elif route == "/coins":
         assert page.locator(".simulator-panel").count() == 1
@@ -90,7 +91,9 @@ with sync_playwright() as playwright:
             if (width, height) in ((320, 568), (390, 844), (430, 932)) and route in ("/", "/coins", "/dmes"):
                 name = f"{route.strip('/') or 'inicio'}-{width}x{height}"
                 page.screenshot(path=str(CAPTURES / f"{name}-tela.png"))
+                page.locator(".bottom-nav").evaluate("element => element.style.visibility = 'hidden'")
                 page.screenshot(path=str(CAPTURES / f"{name}-completa.png"), full_page=True)
+                page.locator(".bottom-nav").evaluate("element => element.style.visibility = ''")
                 report["captures"].append(name)
                 if route == "/dmes":
                     page.evaluate("window.scrollTo(0, document.querySelector('.catalog-card').getBoundingClientRect().top + window.scrollY - 128)")
