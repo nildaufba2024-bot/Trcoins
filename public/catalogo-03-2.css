@@ -1,0 +1,26 @@
+/* As cartas oficiais são arquivos originais; somente o palco visual é novo. */
+.catalog-main { padding-top: 56px; }
+.catalog-intro { margin-bottom: 34px; }
+.catalog-card { border-color: #666258; background: #0d1516; box-shadow: 0 13px 31px rgba(0,0,0,.16); }
+.catalog-art { position: relative; isolation: isolate; height: 275px; overflow: hidden; background: radial-gradient(ellipse 67% 68% at 50% 52%,rgba(224,191,99,.24),rgba(77,73,62,.24) 48%,#131b1a 86%),linear-gradient(135deg,#161e1e,#2C2C2C 46%,#101819); }
+.catalog-art:before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(229,189,92,.17); border-radius: 8px; pointer-events: none; }
+.catalog-art:after { content: ''; position: absolute; left: 13%; right: 13%; bottom: 14px; height: 20px; background: rgba(229,189,92,.24); filter: blur(16px); border-radius: 50%; z-index: -1; }
+.catalog-art img { max-height: 250px; filter: drop-shadow(0 16px 15px rgba(0,0,0,.64)); }
+.catalog-copy { background: linear-gradient(180deg,#202020,#0d1516); }
+.catalog-copy h2 { min-height: 46px; }
+.catalog-copy a:focus-visible,.catalog-header a:focus-visible { outline: 3px solid #FFD700; outline-offset: 3px; }
+@media(max-width:650px) {
+  .catalog-grid { grid-template-columns: 1fr; gap: 15px; }
+  .catalog-main { padding-top: 39px; }
+  .catalog-main h1 { font-size: 43px; }
+  .catalog-intro { margin: 14px 0 26px; }
+  .catalog-art { height: 292px; }
+  .catalog-art img { max-height: 266px; max-width: 88%; }
+  .catalog-copy { padding: 18px 19px 19px; }
+  .catalog-copy h2 { font-size: 20px; min-height: 0; margin-bottom: 5px; }
+  .catalog-copy p { font-size: 12px; min-height: 0; margin-bottom: 13px; }
+  .catalog-prices { gap: 18px; }
+  .catalog-prices small { font-size: 10px; }
+  .catalog-prices strong { font-size: 18px; }
+  .catalog-copy>a { font-size: 12px; min-height: 33px; }
+}

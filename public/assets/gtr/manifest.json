@@ -1,0 +1,703 @@
+[
+  {
+    "name": "hero-desktop",
+    "master": "assets/gtr/source/hero-desktop.png",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "master_sha256": "7b8476117dd6098b19518ac4ff482ee40692c63ac66a09dd12d009fa91cb74a7",
+    "master_bytes": 2234343,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/hero/hero-desktop-960.webp",
+        "dimensions": [
+          960,
+          540
+        ],
+        "bytes": 86224,
+        "sha256": "bf1eaa1d434c7e21c3a7c84563f61674275cf978722191657245ab693eb7b409"
+      },
+      {
+        "path": "assets/gtr/hero/hero-desktop-960.avif",
+        "dimensions": [
+          960,
+          540
+        ],
+        "bytes": 56993,
+        "sha256": "9fc41a7ecd06fb34d9a4907d5a739ca58287d7601aca2cba6ccb4209f77a393b"
+      },
+      {
+        "path": "assets/gtr/hero/hero-desktop-1440.webp",
+        "dimensions": [
+          1440,
+          810
+        ],
+        "bytes": 159936,
+        "sha256": "77407460439899fd7bb77b8bd903ca56ea98fa8700d7bf65f875f0f37debd27a"
+      },
+      {
+        "path": "assets/gtr/hero/hero-desktop-1440.avif",
+        "dimensions": [
+          1440,
+          810
+        ],
+        "bytes": 107162,
+        "sha256": "835cedc2623745e1088bc63d1f171e719916e4af2b419a366c9370444721b87c"
+      },
+      {
+        "path": "assets/gtr/hero/hero-desktop-1672.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 199128,
+        "sha256": "f7cabc404e44722c4d1ac7ad58b8ddc91206575dbd8e01fe1ea79192fa81985a"
+      },
+      {
+        "path": "assets/gtr/hero/hero-desktop-1672.avif",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 131151,
+        "sha256": "39e66806e70109644aacd19799db4f0526b95ee56c14e1b85bb9a8a8aac4dcf9"
+      }
+    ]
+  },
+  {
+    "name": "hero-mobile",
+    "master": "assets/gtr/source/hero-mobile.png",
+    "native_dimensions": [
+      941,
+      1672
+    ],
+    "master_sha256": "ea911f081fc8924e34a5c1353c375e4ff13b367e9d64e9c1eec885c084d89c0f",
+    "master_bytes": 2252255,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/hero/hero-mobile-480.webp",
+        "dimensions": [
+          480,
+          853
+        ],
+        "bytes": 76546,
+        "sha256": "24069b17a068366dee9a25fe1ae158cf3be849ef26420584ac30830866e4c719"
+      },
+      {
+        "path": "assets/gtr/hero/hero-mobile-480.avif",
+        "dimensions": [
+          480,
+          853
+        ],
+        "bytes": 53615,
+        "sha256": "df2b5c97c698ac02167ba8b491a555053093b63ba7e1cbba6d85bcdd6db8ccb7"
+      },
+      {
+        "path": "assets/gtr/hero/hero-mobile-720.webp",
+        "dimensions": [
+          720,
+          1279
+        ],
+        "bytes": 140240,
+        "sha256": "795bc6d172ac90b270635a42d76844013e30d9e974fdfaf32000a8ddb4b9d0b7"
+      },
+      {
+        "path": "assets/gtr/hero/hero-mobile-720.avif",
+        "dimensions": [
+          720,
+          1279
+        ],
+        "bytes": 102281,
+        "sha256": "9c04368af1f447e360c840e59d28054d44f0f140ebd5b8858becc589490fdca3"
+      },
+      {
+        "path": "assets/gtr/hero/hero-mobile-941.webp",
+        "dimensions": [
+          941,
+          1672
+        ],
+        "bytes": 199912,
+        "sha256": "35e0fcc92abf8b179ad3189f4034a8e005b1ea3b8500d4b4ae76380bd86f726a"
+      },
+      {
+        "path": "assets/gtr/hero/hero-mobile-941.avif",
+        "dimensions": [
+          941,
+          1672
+        ],
+        "bytes": 147037,
+        "sha256": "ed5c85b2529666019a6835627679500926ad9f4e421052641d204f25da086429"
+      }
+    ]
+  },
+  {
+    "name": "service-matches",
+    "master": "assets/gtr/source/service-matches.png",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "master_sha256": "e4c439f8831649fa1418cd3ba5a33923616c68a540a5bd30f8802872dff4a6e0",
+    "master_bytes": 2556074,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/services/service-matches-640.webp",
+        "dimensions": [
+          640,
+          360
+        ],
+        "bytes": 64428,
+        "sha256": "0d087bf52a327f70d4daa489d0acabe56fb54d48f9d500bc8729431706e36952"
+      },
+      {
+        "path": "assets/gtr/services/service-matches-640.avif",
+        "dimensions": [
+          640,
+          360
+        ],
+        "bytes": 40447,
+        "sha256": "4cd46b4ed160abbac8781f220be054544ab41e1c6503e2651f5f9e4aa215f5f6"
+      },
+      {
+        "path": "assets/gtr/services/service-matches-1000.webp",
+        "dimensions": [
+          1000,
+          563
+        ],
+        "bytes": 134014,
+        "sha256": "e90110b351243fd211e67c9181054da4b4e8d6e418c82f8e3f85ebaa4d6367cc"
+      },
+      {
+        "path": "assets/gtr/services/service-matches-1000.avif",
+        "dimensions": [
+          1000,
+          563
+        ],
+        "bytes": 85800,
+        "sha256": "8bb747a319369b1d24de086a51b963664c27bdd3675b0bd0dce1f115a9419a97"
+      },
+      {
+        "path": "assets/gtr/services/service-matches-1672.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 274180,
+        "sha256": "725a6dc581fed2e9f7d446188d1010af43dbabedaace3877b14f6ea819cc2cf1"
+      },
+      {
+        "path": "assets/gtr/services/service-matches-1672.avif",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 178446,
+        "sha256": "70182f1598e2573054573235752b726aba1ed39cda7944196dc8da4b0eece079"
+      }
+    ]
+  },
+  {
+    "name": "service-challenges",
+    "master": "assets/gtr/source/service-challenges.png",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "master_sha256": "7dc015bf6ffe1a9062935490a1c3928bd6a1c20a6e901d672957114d954854c4",
+    "master_bytes": 2617143,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/services/service-challenges-640.webp",
+        "dimensions": [
+          640,
+          360
+        ],
+        "bytes": 55544,
+        "sha256": "350c41f9abdd57f693ce4a58cab904291c0ae94ea2483927ac8fa396c78ca04d"
+      },
+      {
+        "path": "assets/gtr/services/service-challenges-640.avif",
+        "dimensions": [
+          640,
+          360
+        ],
+        "bytes": 34625,
+        "sha256": "10561438306fb5e5bda654fc02f24abb5ac45b2dc9f09c37c6ebb63e595cded1"
+      },
+      {
+        "path": "assets/gtr/services/service-challenges-1000.webp",
+        "dimensions": [
+          1000,
+          563
+        ],
+        "bytes": 114250,
+        "sha256": "bd7a9456901e12101b41be2488baa09a4178973eda6987a0f663c5067efc6cd7"
+      },
+      {
+        "path": "assets/gtr/services/service-challenges-1000.avif",
+        "dimensions": [
+          1000,
+          563
+        ],
+        "bytes": 73561,
+        "sha256": "cc96fe18d5cae8d912ad1555f5437e87e73d952b9094200a8d28cd95c899d671"
+      },
+      {
+        "path": "assets/gtr/services/service-challenges-1672.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 253284,
+        "sha256": "0f5dee9051adfc25e64fd62d421717be6c70c8ae969c105e88851499bb7bf7ed"
+      },
+      {
+        "path": "assets/gtr/services/service-challenges-1672.avif",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 159939,
+        "sha256": "2a2f730127e4420bfebd5a35b08adfd32ffcf13ab05a88f96a5b5e1aedbc70f0"
+      }
+    ]
+  },
+  {
+    "name": "service-dme",
+    "master": "assets/gtr/source/service-dme.png",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "master_sha256": "96c83e222a3a2a496d3bf26f38405461113ff99c77e8f0bb00464f384b0501a8",
+    "master_bytes": 2417129,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/services/service-dme-640.webp",
+        "dimensions": [
+          640,
+          360
+        ],
+        "bytes": 43790,
+        "sha256": "b1e9fb3c0ff5537f0e42ff52739562b9a29671f20a27184da39e2ef44b449e26"
+      },
+      {
+        "path": "assets/gtr/services/service-dme-640.avif",
+        "dimensions": [
+          640,
+          360
+        ],
+        "bytes": 28283,
+        "sha256": "4605984b567eed9801453a5980df560aaa336bd393c29a2728be30b908da9f24"
+      },
+      {
+        "path": "assets/gtr/services/service-dme-1000.webp",
+        "dimensions": [
+          1000,
+          563
+        ],
+        "bytes": 86368,
+        "sha256": "2a343d9b9ec99fb92f0666e9d44e4a0a80665f119b581d0bdecd8faa2031e0eb"
+      },
+      {
+        "path": "assets/gtr/services/service-dme-1000.avif",
+        "dimensions": [
+          1000,
+          563
+        ],
+        "bytes": 58216,
+        "sha256": "d1b04233a1e30a219badbad3cf4a08cf9ffe096093a0d646c701a994598971d5"
+      },
+      {
+        "path": "assets/gtr/services/service-dme-1672.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 187784,
+        "sha256": "8a61ac9cde54aef15122fedc3b8661fa2a049ab003bd79fa009e0c5a92b667dc"
+      },
+      {
+        "path": "assets/gtr/services/service-dme-1672.avif",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 128541,
+        "sha256": "5511c36cff214928822d2a6c685fe72ede17e27af1b79260a96b09a861f126cf"
+      }
+    ]
+  },
+  {
+    "name": "texture-graphite",
+    "master": "assets/gtr/source/texture-graphite.png",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "master_sha256": "296f1ddf08dfefa6da22c8d5d1a0da24ee4b485247fe6221fe2d8c8527d02854",
+    "master_bytes": 2829578,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/texture/texture-graphite-960.webp",
+        "dimensions": [
+          960,
+          540
+        ],
+        "bytes": 39522,
+        "sha256": "b78401dd719be277685222a1a6c0c7ce3d8b4d8735aad060ed54dadf0b303cd5"
+      },
+      {
+        "path": "assets/gtr/texture/texture-graphite-960.avif",
+        "dimensions": [
+          960,
+          540
+        ],
+        "bytes": 29438,
+        "sha256": "21d240ad7ff4af770f5028286eafd121a04c87fde9f697b6ad8503f8284d7b30"
+      },
+      {
+        "path": "assets/gtr/texture/texture-graphite-1672.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 167610,
+        "sha256": "cf3cdd23cb4716ada0a861f09cb08b8eb36f9f92ae1399d61b9f2273dbfa849a"
+      },
+      {
+        "path": "assets/gtr/texture/texture-graphite-1672.avif",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 127608,
+        "sha256": "1dddeceb3f2d328d7e73032503c191623837b59f287df9fad496bafe7a4e79c5"
+      }
+    ]
+  },
+  {
+    "name": "coin-element",
+    "master": "assets/gtr/source/coin-element.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "master_sha256": "b729bfe3c8d97b8961235c19552bbb6928e65b6a29a09fbce6e2b77ac024a424",
+    "master_bytes": 2391867,
+    "transparent": true,
+    "variants": [
+      {
+        "path": "assets/gtr/elements/coin-element-384.webp",
+        "dimensions": [
+          384,
+          256
+        ],
+        "bytes": 23654,
+        "sha256": "e3c846051aa04299dc3849ea576dcb14fee8eebe864927fdc490b6bc250b33fa"
+      },
+      {
+        "path": "assets/gtr/elements/coin-element-384.avif",
+        "dimensions": [
+          384,
+          256
+        ],
+        "bytes": 13693,
+        "sha256": "88c7f26bcc892b56cf4e7e83fb2fe93d01da753067cf507f3ac3d5d7fd8c8e58"
+      },
+      {
+        "path": "assets/gtr/elements/coin-element-768.webp",
+        "dimensions": [
+          768,
+          512
+        ],
+        "bytes": 77976,
+        "sha256": "ae78f188f97bab6b8007028069c3e92768b71d0de0650b4789dde032362965a9"
+      },
+      {
+        "path": "assets/gtr/elements/coin-element-768.avif",
+        "dimensions": [
+          768,
+          512
+        ],
+        "bytes": 44309,
+        "sha256": "7f76f7662cba4c7a6acd55cbeb1e04e1c0811b06b1df17fc27d493f676598e39"
+      },
+      {
+        "path": "assets/gtr/elements/coin-element-1536.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 273088,
+        "sha256": "61ea88e92dd0383e15935f1ee022c2cf62f3d2a5a40276a93b79515d328139ea"
+      },
+      {
+        "path": "assets/gtr/elements/coin-element-1536.avif",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 140911,
+        "sha256": "0e32492fe22c9fc25bf30f5fc6ae95b553dc7dd71b1e88a9ca2750dfdd0c6f88"
+      }
+    ]
+  },
+  {
+    "name": "process-configure",
+    "master": "assets/gtr/source/process-configure.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "master_sha256": "2ef40507af40724752f917355c3dd8554efdb89a1e31d30ac4c99dc24b8f0f60",
+    "master_bytes": 2084402,
+    "transparent": true,
+    "variants": [
+      {
+        "path": "assets/gtr/process/process-configure-512.webp",
+        "dimensions": [
+          512,
+          341
+        ],
+        "bytes": 26970,
+        "sha256": "0d4611382d1d01f25cc3dba1e9c9315407cfb302766df27d0a466390af8903ee"
+      },
+      {
+        "path": "assets/gtr/process/process-configure-512.avif",
+        "dimensions": [
+          512,
+          341
+        ],
+        "bytes": 13976,
+        "sha256": "79bc1606db083d0d140a6402e0b4eb4b6a7e79ed62e1739c480d7fba8d3f3824"
+      },
+      {
+        "path": "assets/gtr/process/process-configure-1024.webp",
+        "dimensions": [
+          1024,
+          683
+        ],
+        "bytes": 83570,
+        "sha256": "1a9c8227556ade57a624685629fd470acb8074dba3622c1e0739e35dcca87b46"
+      },
+      {
+        "path": "assets/gtr/process/process-configure-1024.avif",
+        "dimensions": [
+          1024,
+          683
+        ],
+        "bytes": 40196,
+        "sha256": "057cb19e039185c423ca7e7c9111f2a6619a5c7756ec69cd4f9fa417ca7fafe1"
+      },
+      {
+        "path": "assets/gtr/process/process-configure-1536.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 158704,
+        "sha256": "01651640f41d0b90264cfe995a7ed523e7bd8957609964fa8f70b323e0ebfae8"
+      },
+      {
+        "path": "assets/gtr/process/process-configure-1536.avif",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 75088,
+        "sha256": "3d9e3a6c94a60c304e46756b7f608c8fa3bdc941f4cffaf2a4563e0c13408d27"
+      }
+    ]
+  },
+  {
+    "name": "process-review",
+    "master": "assets/gtr/source/process-review.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "master_sha256": "34f2a77ab132eda8f5416bd4d0cbd4214452f977db9ef8e5d366ae82e08fb933",
+    "master_bytes": 2171834,
+    "transparent": true,
+    "variants": [
+      {
+        "path": "assets/gtr/process/process-review-512.webp",
+        "dimensions": [
+          512,
+          341
+        ],
+        "bytes": 38100,
+        "sha256": "16a17b1c5617c9c9814291ee3c47ccb9a8ae5e229c62db2a4effd4c7c51dec23"
+      },
+      {
+        "path": "assets/gtr/process/process-review-512.avif",
+        "dimensions": [
+          512,
+          341
+        ],
+        "bytes": 17966,
+        "sha256": "e23807ad8f4e727a945312b87600ef41f9143d46d8eee73441a1314507da81cd"
+      },
+      {
+        "path": "assets/gtr/process/process-review-1024.webp",
+        "dimensions": [
+          1024,
+          683
+        ],
+        "bytes": 118798,
+        "sha256": "3131071f7c8050efb56368828abf2166ab48e64ff1ed2c6bd865e9639e7fa4a4"
+      },
+      {
+        "path": "assets/gtr/process/process-review-1024.avif",
+        "dimensions": [
+          1024,
+          683
+        ],
+        "bytes": 50900,
+        "sha256": "2a79577af8f9d42bd2d14a014a582fd30db46ee47d5b81907c758004c7b74a68"
+      },
+      {
+        "path": "assets/gtr/process/process-review-1536.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 210708,
+        "sha256": "95b74b2902e23225c8b5721cc723380c856d18ff1153af88fe4726ad98666868"
+      },
+      {
+        "path": "assets/gtr/process/process-review-1536.avif",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 83909,
+        "sha256": "33d7ef3cab02f670062c50cf420296696a2c694ceaa6b1f61d30769103523ce9"
+      }
+    ]
+  },
+  {
+    "name": "process-converse",
+    "master": "assets/gtr/source/process-converse.png",
+    "native_dimensions": [
+      1536,
+      1024
+    ],
+    "master_sha256": "4e9f39d9436ce16fc283e95b53cc544bfc588292dddb340b6ba3d91fbed1e74f",
+    "master_bytes": 1817452,
+    "transparent": true,
+    "variants": [
+      {
+        "path": "assets/gtr/process/process-converse-512.webp",
+        "dimensions": [
+          512,
+          341
+        ],
+        "bytes": 22480,
+        "sha256": "4b794d3eb3cc49638cea6d9241bd1d7d1970c76113da6564648b0b1fe34fc2fe"
+      },
+      {
+        "path": "assets/gtr/process/process-converse-512.avif",
+        "dimensions": [
+          512,
+          341
+        ],
+        "bytes": 12490,
+        "sha256": "e1797441dc1d160513d3553ed243fb906452d741a3334f239c768b41a06091b5"
+      },
+      {
+        "path": "assets/gtr/process/process-converse-1024.webp",
+        "dimensions": [
+          1024,
+          683
+        ],
+        "bytes": 64542,
+        "sha256": "1beed76776f3bb416d8dbdf14d05d43d42a12395e66eafafbd58c454c73e5624"
+      },
+      {
+        "path": "assets/gtr/process/process-converse-1024.avif",
+        "dimensions": [
+          1024,
+          683
+        ],
+        "bytes": 31869,
+        "sha256": "d2f3c7fcfabf747eaa1b4e636b9eb319b06704c056d3523bff370e7b7eafbd4c"
+      },
+      {
+        "path": "assets/gtr/process/process-converse-1536.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 111380,
+        "sha256": "75b732535b1d7e789dc4a2497f9a82c1a27e9f81cfdb6d970009afc32e30fc82"
+      },
+      {
+        "path": "assets/gtr/process/process-converse-1536.avif",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bytes": 52178,
+        "sha256": "54b9863627c7b3e794eead1146d06f402aac0c9ebe12363d22e047b83b827647"
+      }
+    ]
+  },
+  {
+    "name": "contact-backdrop",
+    "master": "assets/gtr/source/contact-backdrop.png",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "master_sha256": "06816c2218197ef36641627aac3a7492b93fb998262d30188b85da585866189e",
+    "master_bytes": 1965691,
+    "transparent": false,
+    "variants": [
+      {
+        "path": "assets/gtr/contact/contact-backdrop-960.webp",
+        "dimensions": [
+          960,
+          540
+        ],
+        "bytes": 31668,
+        "sha256": "b642ff94c823d88f5cdf78396868a7a12f6f966fbb88ac21cb3b84a663a31c59"
+      },
+      {
+        "path": "assets/gtr/contact/contact-backdrop-960.avif",
+        "dimensions": [
+          960,
+          540
+        ],
+        "bytes": 22886,
+        "sha256": "ff209a09397d03ad70e2a6992aa2b400877a1b281ee8eef08be4bc2e5f656f6a"
+      },
+      {
+        "path": "assets/gtr/contact/contact-backdrop-1672.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 86186,
+        "sha256": "02b18b006a5324116449b60e32bfc0b3fa0a87db16d252897f97dc4c05e3bc50"
+      },
+      {
+        "path": "assets/gtr/contact/contact-backdrop-1672.avif",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 63351,
+        "sha256": "7f051fb9aec6130928fdbf28077aab05dbe30e6ccfa11c6e3822c67b8560726d"
+      }
+    ]
+  }
+]

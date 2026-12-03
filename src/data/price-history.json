@@ -1,0 +1,302 @@
+[
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Sniper",
+    "requested_coins": "50000",
+    "input": "50.000",
+    "total": "R$ 14,00",
+    "received": "Você recebe: 50.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Sniper",
+    "requested_coins": "100000",
+    "input": "100.000",
+    "total": "R$ 27,99",
+    "received": "Você recebe: 100.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Sniper",
+    "requested_coins": "1000000",
+    "input": "1.000.000",
+    "total": "R$ 279,90",
+    "received": "Você recebe: 1.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Sniper",
+    "requested_coins": "5000000",
+    "input": "5.000.000",
+    "total": "R$ 1.399,50",
+    "received": "Você recebe: 5.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Sniper",
+    "requested_coins": "30000000",
+    "input": "30.000.000",
+    "total": "R$ 8.397,00",
+    "received": "Você recebe: 30.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Buy Now",
+    "requested_coins": "50000",
+    "input": "50.000",
+    "total": "R$ 11,50",
+    "received": "Você recebe: 50.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Buy Now",
+    "requested_coins": "100000",
+    "input": "100.000",
+    "total": "R$ 22,99",
+    "received": "Você recebe: 100.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Buy Now",
+    "requested_coins": "1000000",
+    "input": "1.000.000",
+    "total": "R$ 229,90",
+    "received": "Você recebe: 1.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Buy Now",
+    "requested_coins": "5000000",
+    "input": "5.000.000",
+    "total": "R$ 1.149,50",
+    "received": "Você recebe: 5.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Buy Now",
+    "requested_coins": "30000000",
+    "input": "30.000.000",
+    "total": "R$ 6.897,00",
+    "received": "Você recebe: 30.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Lance",
+    "requested_coins": "50000",
+    "input": "50.000",
+    "total": "R$ 11,00",
+    "received": "Você recebe: 50.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Lance",
+    "requested_coins": "100000",
+    "input": "100.000",
+    "total": "R$ 21,99",
+    "received": "Você recebe: 100.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Lance",
+    "requested_coins": "1000000",
+    "input": "1.000.000",
+    "total": "R$ 219,90",
+    "received": "Você recebe: 1.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Lance",
+    "requested_coins": "5000000",
+    "input": "5.000.000",
+    "total": "R$ 1.099,50",
+    "received": "Você recebe: 5.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PS / XBOX",
+    "method": "Lance",
+    "requested_coins": "30000000",
+    "input": "30.000.000",
+    "total": "R$ 6.597,00",
+    "received": "Você recebe: 30.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Sniper",
+    "requested_coins": "50000",
+    "input": "50.000",
+    "total": "R$ 17,50",
+    "received": "Você recebe: 50.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Sniper",
+    "requested_coins": "100000",
+    "input": "100.000",
+    "total": "R$ 34,99",
+    "received": "Você recebe: 100.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Sniper",
+    "requested_coins": "1000000",
+    "input": "1.000.000",
+    "total": "R$ 349,90",
+    "received": "Você recebe: 1.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Sniper",
+    "requested_coins": "5000000",
+    "input": "5.000.000",
+    "total": "R$ 1.749,50",
+    "received": "Você recebe: 5.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Sniper",
+    "requested_coins": "30000000",
+    "input": "30.000.000",
+    "total": "R$ 10.497,00",
+    "received": "Você recebe: 30.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Buy Now",
+    "requested_coins": "50000",
+    "input": "50.000",
+    "total": "R$ 17,50",
+    "received": "Você recebe: 50.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Buy Now",
+    "requested_coins": "100000",
+    "input": "100.000",
+    "total": "R$ 34,99",
+    "received": "Você recebe: 100.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Buy Now",
+    "requested_coins": "1000000",
+    "input": "1.000.000",
+    "total": "R$ 349,90",
+    "received": "Você recebe: 1.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Buy Now",
+    "requested_coins": "5000000",
+    "input": "5.000.000",
+    "total": "R$ 1.749,50",
+    "received": "Você recebe: 5.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Buy Now",
+    "requested_coins": "30000000",
+    "input": "30.000.000",
+    "total": "R$ 10.497,00",
+    "received": "Você recebe: 30.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Lance",
+    "requested_coins": "50000",
+    "input": "50.000",
+    "total": "R$ 17,50",
+    "received": "Você recebe: 50.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Lance",
+    "requested_coins": "100000",
+    "input": "100.000",
+    "total": "R$ 34,99",
+    "received": "Você recebe: 100.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Lance",
+    "requested_coins": "1000000",
+    "input": "1.000.000",
+    "total": "R$ 349,90",
+    "received": "Você recebe: 1.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Lance",
+    "requested_coins": "5000000",
+    "input": "5.000.000",
+    "total": "R$ 1.749,50",
+    "received": "Você recebe: 5.000.000 Coins",
+    "valid": "false"
+  },
+  {
+    "﻿collected_at_utc": "2026-12-02T13:23:31.130588+00:00",
+    "platform": "PC",
+    "method": "Lance",
+    "requested_coins": "30000000",
+    "input": "30.000.000",
+    "total": "R$ 10.497,00",
+    "received": "Você recebe: 30.000.000 Coins",
+    "valid": "false"
+  }
+]

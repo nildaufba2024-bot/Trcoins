@@ -1,0 +1,52 @@
+/* GTR Design Supremo: new native masters with AVIF/WebP responsive delivery. */
+.hero-art {
+  background-image:
+    linear-gradient(90deg,rgba(3,9,9,.9) 0%,rgba(3,9,9,.57) 50%,rgba(3,9,9,.05) 90%),
+    linear-gradient(0deg,rgba(3,9,9,.67),transparent 48%),
+    image-set(
+      url('assets/gtr/hero/hero-desktop-1440.avif') type('image/avif') 1x,
+      url('assets/gtr/hero/hero-desktop-1672.avif') type('image/avif') 2x,
+      url('assets/gtr/hero/hero-desktop-1440.webp') type('image/webp') 1x,
+      url('assets/gtr/hero/hero-desktop-1672.webp') type('image/webp') 2x);
+  background-position: 80% center;
+}
+.service-matches .service-art {
+  background-image: image-set(url('assets/gtr/services/service-matches-640.avif') type('image/avif') 1x,url('assets/gtr/services/service-matches-1000.avif') type('image/avif') 2x,url('assets/gtr/services/service-matches-640.webp') type('image/webp') 1x,url('assets/gtr/services/service-matches-1000.webp') type('image/webp') 2x);
+}
+.service-challenges .service-art {
+  background-image: image-set(url('assets/gtr/services/service-challenges-640.avif') type('image/avif') 1x,url('assets/gtr/services/service-challenges-1000.avif') type('image/avif') 2x,url('assets/gtr/services/service-challenges-640.webp') type('image/webp') 1x,url('assets/gtr/services/service-challenges-1000.webp') type('image/webp') 2x);
+}
+.service-dme .service-art {
+  background-image: image-set(url('assets/gtr/services/service-dme-640.avif') type('image/avif') 1x,url('assets/gtr/services/service-dme-1000.avif') type('image/avif') 2x,url('assets/gtr/services/service-dme-640.webp') type('image/webp') 1x,url('assets/gtr/services/service-dme-1000.webp') type('image/webp') 2x);
+}
+.dme-band {
+  background-image: linear-gradient(90deg,rgba(10,17,17,.88),rgba(10,17,17,.78)),image-set(url('assets/gtr/texture/texture-graphite-960.avif') type('image/avif') 1x,url('assets/gtr/texture/texture-graphite-1672.avif') type('image/avif') 2x,url('assets/gtr/texture/texture-graphite-960.webp') type('image/webp') 1x,url('assets/gtr/texture/texture-graphite-1672.webp') type('image/webp') 2x);
+  background-size: cover;
+  background-position: center;
+}
+.contact-section { position: relative; isolation: isolate; overflow: hidden; }
+.contact-section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 175px;
+  right: 21%;
+  top: -54px;
+  background: image-set(url('assets/gtr/elements/coin-element-384.avif') type('image/avif') 1x,url('assets/gtr/elements/coin-element-768.avif') type('image/avif') 2x,url('assets/gtr/elements/coin-element-384.webp') type('image/webp') 1x,url('assets/gtr/elements/coin-element-768.webp') type('image/webp') 2x) center / contain no-repeat;
+  opacity: .28;
+  transform: rotate(-17deg);
+  pointer-events: none;
+}
+@media (max-width: 990px) {
+  .hero-art {
+    background-image: linear-gradient(90deg,rgba(3,9,9,.84),rgba(3,9,9,.39) 63%,transparent),linear-gradient(0deg,rgba(3,9,9,.67),transparent 48%),image-set(url('assets/gtr/hero/hero-desktop-960.avif') type('image/avif') 1x,url('assets/gtr/hero/hero-desktop-1672.avif') type('image/avif') 2x,url('assets/gtr/hero/hero-desktop-960.webp') type('image/webp') 1x,url('assets/gtr/hero/hero-desktop-1672.webp') type('image/webp') 2x);
+  }
+}
+@media (max-width: 650px) {
+  .hero-art {
+    background-image: linear-gradient(0deg,rgba(3,10,10,.89),rgba(3,10,10,.6) 56%,rgba(3,10,10,.10) 96%),image-set(url('assets/gtr/hero/hero-mobile-480.avif') type('image/avif') 1x,url('assets/gtr/hero/hero-mobile-720.avif') type('image/avif') 2x,url('assets/gtr/hero/hero-mobile-480.webp') type('image/webp') 1x,url('assets/gtr/hero/hero-mobile-720.webp') type('image/webp') 2x);
+    background-position: center 35%;
+  }
+  .contact-section::before { right: -65px; top: -35px; width: 180px; height: 120px; opacity: .19; }
+}
