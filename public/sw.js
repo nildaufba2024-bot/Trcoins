@@ -1,4 +1,4 @@
-const CACHE = "tr-coins-static-v8";
+const CACHE = "tr-coins-static-v9";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (event) => {
