@@ -101,7 +101,8 @@ with sync_playwright() as playwright:
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE + "/", wait_until="load")
     page.locator(".home-video-stage").wait_for(state="visible")
-    assert page.locator(".home-video-stage video[autoplay][muted][loop][playsinline]").count() == 1
+    assert page.locator(".home-video-stage video[muted][playsinline]").count() == 1
+    assert page.locator(".home-video-stage video[autoplay]").count() == 0
     assert page.locator(".simulator-panel").count() == 0
     assert page.locator(".home-destination-list a").count() == 3
     page.locator(".home-destination-primary").click()

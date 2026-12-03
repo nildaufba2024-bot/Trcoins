@@ -11,7 +11,7 @@ Cópia independente da última matriz aprovada da Escobar Coins, com identidade 
 
 Os preços exibidos são históricos da matriz e não constituem oferta atual da TR COINS. O canal de atendimento permanece sem link externo até `TR_WHATSAPP` ser configurado. Não há pagamento real. A indexação fica desativada por padrão.
 
-O vídeo de abertura reproduz automaticamente sem áudio, pode ser pausado e tem imagem de reserva. As variantes MP4 de 540 × 960 e 720 × 1280 foram recortadas do arquivo fornecido até antes da frase comercial não confirmada; o original completo permanece preservado localmente em `research/video/` e fora do Git. A interface respeita a preferência de movimento reduzido.
+O vídeo de abertura começa pausado, com capa horizontal independente. O cliente pode reproduzir, pausar, ativar o áudio e ampliar o vídeo vertical sem distorcê-lo. Os MP4 anteriores permanecem preservados; as variantes com áudio de 540 × 960 e 720 × 1280 são derivadas do original fornecido e terminam antes da frase comercial não confirmada. O original completo permanece preservado localmente em `research/video/` e fora do Git.
 
 O PWA possui manifesto, ícones, barra de navegação fixa e service worker. O cache armazena somente recursos estáticos próprios e a tela de contingência offline. Páginas, preços, dados pessoais e imagens de cartas não são colocados em cache pelo service worker. A instalação exige HTTPS ou `localhost`; no Chrome/Edge use a opção **Instalar app** e no Safari iOS use **Adicionar à Tela de Início**.
 

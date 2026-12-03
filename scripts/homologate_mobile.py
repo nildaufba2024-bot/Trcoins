@@ -51,9 +51,10 @@ def check_page(page, width, height, route, standalone=False):
         assert page.locator(".home-destination-primary").get_attribute("href") == "/coins"
         video = page.locator(".home-video-stage video")
         assert video.count() == 1
-        assert video.get_attribute("autoplay") is not None and video.get_attribute("muted") is not None
+        assert video.get_attribute("autoplay") is None and video.get_attribute("muted") is not None
         assert video.get_attribute("playsinline") is not None
-        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-opening-540.mp4')")
+        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-opening-audio-540.mp4')")
+        assert video.evaluate("v => v.paused")
     elif route == "/coins":
         assert page.locator(".simulator-panel").count() == 1
         for selector in (".segmented button", ".method", ".quantity-step", ".quick-amounts button", ".quote-button"):
@@ -88,17 +89,9 @@ with sync_playwright() as playwright:
             report["checks"] += 1
             if (width, height) in ((320, 568), (390, 844), (430, 932)) and route in ("/", "/coins", "/dmes"):
                 name = f"{route.strip('/') or 'inicio'}-{width}x{height}"
-                if route == "/":
-                    page.locator(".home-video-stage video").evaluate("v => { v.currentTime = 3.5; }")
-                    page.wait_for_timeout(250)
                 page.screenshot(path=str(CAPTURES / f"{name}-tela.png"))
                 page.screenshot(path=str(CAPTURES / f"{name}-completa.png"), full_page=True)
                 report["captures"].append(name)
-                if route == "/" and width == 390:
-                    page.locator(".home-video-stage video").evaluate("v => { v.currentTime = 5.4; }")
-                    page.wait_for_timeout(250)
-                    page.screenshot(path=str(CAPTURES / "inicio-390x844-marca.png"))
-                    report["captures"].append("inicio-390x844-marca")
                 if route == "/dmes":
                     page.evaluate("window.scrollTo(0, document.querySelector('.catalog-card').getBoundingClientRect().top + window.scrollY - 128)")
                     page.wait_for_timeout(80)
@@ -109,13 +102,22 @@ with sync_playwright() as playwright:
     page = context.new_page()
     page.goto(BASE + "/", wait_until="load")
     video = page.locator(".home-video-stage video")
+    assert video.evaluate("v => v.paused && v.muted")
+    page.locator(".home-video-play").click()
     page.wait_for_function("document.querySelector('.home-video-stage video').currentTime > 0.2")
     assert video.evaluate("v => !v.paused && v.muted")
+    page.get_by_role("button", name="Ativar áudio").click()
+    assert video.evaluate("v => !v.muted")
+    page.get_by_role("button", name="Silenciar vídeo").click()
+    assert video.evaluate("v => v.muted")
     page.get_by_role("button", name="Pausar vídeo").click()
     assert video.evaluate("v => v.paused")
-    page.get_by_role("button", name="Reproduzir vídeo").click()
+    page.locator(".home-video-play").click()
     page.wait_for_function("!document.querySelector('.home-video-stage video').paused")
-    report["videoPlayback"] = "autoplay muted, pause, resume"
+    page.get_by_role("button", name="Expandir vídeo").click()
+    page.wait_for_function("document.fullscreenElement !== null")
+    page.evaluate("document.exitFullscreen()")
+    report["videoPlayback"] = "manual play, audio, pause, resume, fullscreen"
     context.close()
 
     context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True)

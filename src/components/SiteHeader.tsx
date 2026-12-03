@@ -15,7 +15,7 @@ export function SiteHeader({ home = false, compact = false, ribbonText }: { home
       <div className="shell header-inner">
         <Link className="brand" href="/" aria-label="TR COINS, início"><img src="/assets/brand/tr-mark-96.webp" srcSet="/assets/brand/tr-mark-96.webp 1x, /assets/brand/tr-mark-192.webp 2x" alt="" width="48" height="34" /><span>TR <strong>COINS</strong></span></Link>
         <nav className="desktop-nav" aria-label="Navegação principal">{navigation.map(([label, href, icon]) => <Link href={href} key={href}><Icon name={icon} /><span>{label}</span></Link>)}</nav>
-        <div className="header-actions"><Link className="button button-lime header-cta" href="/coins">Comprar coins</Link><Link className="mobile-buy" href="/coins"><Icon name="i-diamond" /> Coins</Link></div>
+        <div className="header-actions"><Link className="button button-lime header-cta" href="/coins">Comprar coins</Link><Link className="mobile-buy" href="/coins"><Icon name={home ? "i-coins" : "i-diamond"} /> Coins</Link></div>
       </div>
     </header>
   </>;

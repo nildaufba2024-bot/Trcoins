@@ -1,4 +1,4 @@
-const CACHE = "tr-coins-static-v5";
+const CACHE = "tr-coins-static-v6";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -30,6 +30,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/assets/tr-visual-v2/") ||
     url.pathname.startsWith("/assets/hero/") ||
     url.pathname === "/assets/video/tr-coins-opening-poster.webp" ||
+    url.pathname === "/assets/video/tr-coins-home-cover.webp" ||
     url.pathname.startsWith("/assets/services/") ||
     url.pathname.startsWith("/assets/fonts/") ||
     url.pathname === "/gtr.css";
