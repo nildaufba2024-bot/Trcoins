@@ -53,7 +53,7 @@ def check_page(page, width, height, route, standalone=False):
         assert video.count() == 1
         assert video.get_attribute("autoplay") is None and video.get_attribute("muted") is not None
         assert video.get_attribute("playsinline") is not None
-        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-opening-audio-540.mp4')")
+        assert video.evaluate("v => v.currentSrc.endsWith('tr-coins-new-1280.mp4')")
         assert video.evaluate("v => v.paused")
     elif route == "/coins":
         assert page.locator(".simulator-panel").count() == 1
