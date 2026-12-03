@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { Icon } from "./Icon";
 
 const items = [
-  { href: "/", label: "Início", icon: "i-game" },
-  { href: "/coins", label: "Coins", icon: "i-diamond" },
-  { href: "/dmes", label: "DMEs", icon: "i-card" },
+  { href: "/", label: "Início", icon: "i-home" },
+  { href: "/coins", label: "Coins", icon: "i-coins" },
+  { href: "/dmes", label: "DMEs", icon: "i-dme" },
   { href: "/servicos", label: "Serviços", icon: "i-trophy" },
   { href: "/suporte", label: "Suporte", icon: "i-headset" },
 ] as const;

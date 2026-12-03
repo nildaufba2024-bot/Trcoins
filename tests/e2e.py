@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -12,7 +13,7 @@ WORKSPACE = ROOT.parent
 sys.path.insert(0, str(WORKSPACE / ".audit-tools" / "packages"))
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-BASE = "http://127.0.0.1:3107"
+BASE = os.environ.get("TR_COINS_TEST_BASE", "http://127.0.0.1:3107")
 OUT = ROOT / "captures"
 OUT.mkdir(exist_ok=True)
 ROUTES = json.loads((ROOT / "src/data/audited-routes.json").read_text(encoding="utf-8"))
@@ -88,7 +89,7 @@ with sync_playwright() as playwright:
                     viewport_path = OUT / f"{name}-{width}-tela.png"
                     page.screenshot(path=str(viewport_path), animations="disabled")
                     report["screenshots"].append(str(viewport_path.relative_to(ROOT)).replace("\\", "/"))
-            if route in ("/", "/coins", "/dmes", "/servicos", "/suporte"):
+            if route in ("/", "/coins", "/dmes", "/servicos", "/suporte") and page.locator(".bottom-nav").is_visible():
                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                 overlap = page.evaluate("""() => {
                   const content = document.querySelector('main').lastElementChild.getBoundingClientRect();
@@ -113,11 +114,24 @@ with sync_playwright() as playwright:
     page.locator("#quantity-input").fill("1000")
     assert page.locator("#quote-price").inner_text() == "Quantidade inválida"
     assert page.locator("#quantity-input").get_attribute("aria-invalid") == "true"
+    page.locator('[data-platform="PS / XBOX"]').click()
+    page.locator('[data-method="Sniper"]').click()
+    page.locator("#quantity-input").fill("100.000")
+    playstation_price = page.locator("#quote-price").inner_text()
+    page.locator('[data-platform="XBOX"]').click()
+    assert page.locator('[data-platform="XBOX"]').get_attribute("aria-pressed") == "true"
+    assert page.locator("#quote-price").inner_text() == playstation_price
+    page.locator('button[aria-label="Aumentar quantidade"]').click()
+    assert page.locator("#quantity-input").input_value() == "1.000.000"
+    page.locator('button[aria-label="Diminuir quantidade"]').click()
+    assert page.locator("#quantity-input").input_value() == "100.000"
+    page.goto(BASE + "/coins", wait_until="load")
+    page.locator(".simulator-panel").wait_for(state="visible")
     page.locator(".quick-amounts [data-amount='100000']").click()
     assert page.locator("#quantity-input").input_value() == "100.000"
     page.locator("#quantity-slider").fill("2")
     assert page.locator("#quantity-input").input_value() == "1.000.000"
-    report["interactions"].append("30 prices, invalid/unquoted amounts, shortcuts and slider")
+    report["interactions"].append("30 prices, PS/Xbox parity, quantity steps, shortcuts and slider")
     assert page.locator(".bottom-nav a").count() == 5
     page.locator('.bottom-nav a[href="/suporte"]').click()
     page.wait_for_url("**/suporte")
@@ -153,6 +167,11 @@ with sync_playwright() as playwright:
     page.locator("#dme-search").fill("Kerolin")
     assert page.locator(".catalog-card").count() == 1
     page.locator("#dme-search").fill("")
+    assert page.locator(".catalog-card").count() == 25
+    page.locator(".catalog-filter-button").click()
+    page.get_by_role("button", name="Melhorias").click()
+    assert 0 < page.locator(".catalog-card").count() < 25
+    page.get_by_role("button", name="Todos").click()
     assert page.locator(".catalog-card").count() == 25
     ids = page.locator(".catalog-card").evaluate_all("nodes => nodes.map(n => n.id)")
     assert ids == [item["id"] for item in DMES]

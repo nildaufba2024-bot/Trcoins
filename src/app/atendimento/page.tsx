@@ -13,12 +13,14 @@ export default async function AtendimentoPage({ searchParams }: Props) {
   const query = await searchParams;
   const type = first(query.tipo);
   const platform = first(query.plataforma);
+  const consoleChoice = first(query.console);
   const method = first(query.metodo);
   const amount = first(query.quantidade);
   const dme = dmes.find((item) => item.id === first(query.id));
   let message = "Olá! Quero consultar as condições atuais da TR COINS.";
   if (type === "coins" && ["PS / XBOX", "PC"].includes(platform) && ["Sniper", "Buy Now", "Lance"].includes(method) && /^\d{4,8}$/.test(amount)) {
-    message = `Olá! Quero consultar o valor vigente e as condições para ${Number(amount).toLocaleString("pt-BR")} coins, plataforma ${platform}, método ${method}.`;
+    const platformLabel = platform === "PS / XBOX" && ["PlayStation", "Xbox"].includes(consoleChoice) ? consoleChoice : platform;
+    message = `Olá! Quero consultar o valor vigente e as condições para ${Number(amount).toLocaleString("pt-BR")} coins, plataforma ${platformLabel}, método ${method}.`;
   } else if (type === "dme" && dme) {
     message = `Olá! Quero consultar o DME ${dme.name} (${dme.id}). Pode confirmar preço vigente e disponibilidade?`;
   } else if (["partidas", "desafios", "servico-dme"].includes(type)) {
