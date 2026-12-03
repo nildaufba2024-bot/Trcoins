@@ -5,6 +5,7 @@ import csv
 import json
 import os
 import sys
+from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -116,8 +117,24 @@ with sync_playwright() as playwright:
         actual = page.locator("#quote-price").inner_text().replace("\u00a0", " ")
         assert actual == expected, (row, actual)
         report["priceCases"] += 1
+    for platform in ("PS / XBOX", "PC"):
+        for method in ("Sniper", "Buy Now", "Lance"):
+            page.locator(f'[data-platform="{platform}"]').click()
+            page.locator(f'[data-method="{method}"]').click()
+            page.locator("#quantity-input").fill("200000")
+            base = next(row["total"] for row in PRICES if row["platform"] == platform and row["method"] == method and row["requested_coins"] == "100000")
+            cents = lambda value: int(Decimal(value.replace("R$", "").replace("\u00a0", "").replace(" ", "").replace(".", "").replace(",", ".")) * 100)
+            assert cents(page.locator("#quote-price").inner_text()) == 2 * cents(base)
+    page.locator('[data-platform="PS / XBOX"]').click()
+    page.locator('[data-method="Sniper"]').click()
     page.locator("#quantity-input").fill("75000")
-    assert page.locator("#quote-price").inner_text() == "Cotação a confirmar"
+    assert page.locator("#quote-price").inner_text().replace("\u00a0", " ") == "R$ 20,99"
+    assert "ESTIMATIVA HISTÓRICA" in page.locator(".quote-top").inner_text()
+    page.locator("#quantity-input").fill("200000")
+    assert page.locator("#quote-price").inner_text().replace("\u00a0", " ") == "R$ 55,98"
+    assert "quantidade=200000" in page.locator(".quote-button").get_attribute("href")
+    page.locator("#quantity-input").blur()
+    assert page.locator("#quantity-input").input_value() == "200.000"
     page.locator("#quantity-input").fill("1000")
     assert page.locator("#quote-price").inner_text() == "Quantidade inválida"
     assert page.locator("#quantity-input").get_attribute("aria-invalid") == "true"
@@ -128,10 +145,19 @@ with sync_playwright() as playwright:
     page.locator('[data-platform="XBOX"]').click()
     assert page.locator('[data-platform="XBOX"]').get_attribute("aria-pressed") == "true"
     assert page.locator("#quote-price").inner_text() == playstation_price
-    page.locator('button[aria-label="Aumentar quantidade"]').click()
-    assert page.locator("#quantity-input").input_value() == "1.000.000"
-    page.locator('button[aria-label="Diminuir quantidade"]').click()
+    increase = page.get_by_role("button", name="Aumentar quantidade em uma coin; segure para acelerar")
+    decrease = page.get_by_role("button", name="Diminuir quantidade em uma coin; segure para acelerar")
+    increase.click()
+    assert page.locator("#quantity-input").input_value() == "100.001"
+    decrease.click()
     assert page.locator("#quantity-input").input_value() == "100.000"
+    increase.hover()
+    page.mouse.down()
+    page.wait_for_timeout(700)
+    page.mouse.up()
+    held_value = int(page.locator("#quantity-input").input_value().replace(".", ""))
+    assert held_value > 100_001, held_value
+    page.locator("#quantity-input").fill("100.000")
     page.goto(BASE + "/coins", wait_until="load")
     page.locator(".simulator-panel").wait_for(state="visible")
     page.locator(".quick-amounts [data-amount='100000']").click()
