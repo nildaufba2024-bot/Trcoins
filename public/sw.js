@@ -1,4 +1,4 @@
-const CACHE = "tr-coins-static-v2";
+const CACHE = "tr-coins-static-v3";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -27,6 +27,7 @@ self.addEventListener("fetch", (event) => {
   const staticResource = url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/assets/brand/") ||
     url.pathname.startsWith("/assets/gtr/") ||
+    url.pathname.startsWith("/assets/tr-visual-v2/") ||
     url.pathname.startsWith("/assets/hero/") ||
     url.pathname.startsWith("/assets/services/") ||
     url.pathname.startsWith("/assets/fonts/") ||

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { dmes, type Dme } from "@/lib/catalog";
 import { Icon } from "./Icon";
 import { DmeArtwork } from "./DmeArtwork";
 
-export function SectionHeading({ eyebrow, title, description, index }: { eyebrow: string; title: string; description: string; index: string }) {
+export function SectionHeading({ eyebrow, title, description, index }: { eyebrow: string; title: ReactNode; description: string; index: string }) {
   return <div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><p>{description}</p></div><span className="section-index">{index}</span></div>;
 }
 
@@ -16,13 +17,13 @@ export function ProofStrip() {
 }
 
 const services = [
-  { number: "01", art: "service-matches", alt: "Bola de futebol e estádio à noite", title: "WL, Rivals e Squad Battles", description: "Nossos jogadores disputam suas partidas para você garantir as recompensas.", type: "partidas" },
-  { number: "02", art: "service-challenges", alt: "Peças douradas de recompensa em um estádio", title: "Desafios e objetivos", description: "Completamos desafios e objetivos do Ultimate Team para liberar recompensas.", type: "desafios" },
-  { number: "03", art: "service-dme", alt: "Quadro tático com cartas genéricas de elenco", title: "Montagem de DME", description: "Montamos e enviamos seus Desafios de Montagem de Elenco para resgatar recompensas.", type: "servico-dme" },
+  { number: "01", art: "service-matches", icon: "i-game", alt: "Bola TR COINS e estádio à noite", title: "WL, Rivals e Squad Battles", description: "Nossos jogadores disputam suas partidas para você garantir as recompensas.", type: "partidas" },
+  { number: "02", art: "service-challenges", icon: "i-method-sniper", alt: "Escudo TR COINS dourado em um estádio", title: "Desafios e objetivos", description: "Completamos desafios e objetivos do Ultimate Team para liberar recompensas.", type: "desafios" },
+  { number: "03", art: "service-dme", icon: "i-dme", alt: "Quadro tático TR COINS com cartas genéricas de elenco", title: "Montagem de DME", description: "Montamos e enviamos seus Desafios de Montagem de Elenco para resgatar recompensas.", type: "servico-dme" },
 ];
 
 export function ServicesSection() {
-  return <section className="shell section-space" id="servicos"><SectionHeading eyebrow="SERVIÇOS" title="Selecione um serviço." description="Partidas, desafios e montagem de DME. Consulte disponibilidade e orçamento antes do pedido." index="01 — SERVIÇOS" /><div className="service-grid">{services.map((service) => <article key={service.number} className={`service-card ${service.art}`}><div className="service-art" role="img" aria-label={service.alt} /><div className="service-content"><span className="service-no">SERVIÇO {service.number}</span><h3>{service.title}</h3><p>{service.description}</p><Link className="service-link" href={`/atendimento?tipo=${service.type}`}>Pedir orçamento <span aria-hidden="true">↗</span></Link></div></article>)}</div></section>;
+  return <section className="shell section-space" id="servicos"><SectionHeading eyebrow="SERVIÇOS" title="Selecione um serviço." description="Partidas, desafios e montagem de DME. Consulte disponibilidade e orçamento antes do pedido." index="01 — SERVIÇOS" /><div className="service-grid">{services.map((service) => <article key={service.number} className={`service-card ${service.art}`}><div className="service-art" role="img" aria-label={service.alt} /><div className="service-content"><span className="service-no"><Icon name={service.icon} /> SERVIÇO {service.number}</span><h3>{service.title}</h3><p>{service.description}</p><Link className="service-link" href={`/atendimento?tipo=${service.type}`}><Icon name={service.icon} /> Pedir orçamento <span aria-hidden="true">→</span></Link></div></article>)}</div></section>;
 }
 
 export function DmeCard({ dme }: { dme: Dme }) {
@@ -34,13 +35,13 @@ export function DmeSpotlight() {
 }
 
 const steps = [
-  { number: "01", name: "process-configure", title: "Configure", description: "Escolha plataforma, método e quantidade no simulador." },
-  { number: "02", name: "process-review", title: "Confira", description: "Veja o valor exibido e os requisitos do método antes de continuar." },
-  { number: "03", name: "process-converse", title: "Converse", description: "O pré-pedido fica preparado para consulta quando o canal TR COINS estiver ativo." },
+  { number: "01", name: "process-controller", title: "Configure", description: "Escolha plataforma, método e quantidade no simulador." },
+  { number: "02", name: "process-magnifier", title: "Confira", description: "Veja o valor exibido e os requisitos do método antes de continuar." },
+  { number: "03", name: "support-headset", title: "Converse", description: "O pré-pedido fica preparado para consulta quando o canal TR COINS estiver ativo." },
 ];
 
 export function ProcessSection() {
-  return <section className="shell section-space process-section" id="como-funciona"><SectionHeading eyebrow="DO SIMULADOR AO PEDIDO" title="Como funciona" description="Escolha, confira e consulte as condições atuais." index="03 — PROCESSO" /><div className="process-grid">{steps.map((step) => <article key={step.number}><span className="step-mark">{step.number}</span><picture className="process-icon" aria-hidden="true"><source type="image/avif" srcSet={`/assets/gtr/process/${step.name}-512.avif 1x, /assets/gtr/process/${step.name}-1024.avif 2x`} /><img src={`/assets/gtr/process/${step.name}-512.webp`} alt="" width="512" height="341" loading="lazy" /></picture><h3>{step.title}</h3><p>{step.description}</p></article>)}</div><div className="requirements-note"><Icon name="i-shield" /><p>Sniper e Buy Now exigem mercado de transferências liberado e espaços na lista. O método Lance tem requisitos diferentes. Consulte as condições completas antes de pedir.</p></div></section>;
+  return <section className="shell section-space process-section" id="como-funciona"><SectionHeading eyebrow="DO SIMULADOR AO PEDIDO" title={<>Como <em>funciona</em></>} description="Escolha, confira e consulte as condições atuais." index="03 — PROCESSO" /><div className="process-grid">{steps.map((step) => <article key={step.number}><span className="step-mark">{step.number}</span><picture className="process-icon" aria-hidden="true"><source type="image/avif" srcSet={`/assets/tr-visual-v2/${step.name}-${step.name === "support-headset" ? 512 : 384}.avif 1x, /assets/tr-visual-v2/${step.name}-${step.name === "support-headset" ? 1024 : 768}.avif 2x`} /><img src={`/assets/tr-visual-v2/${step.name}-${step.name === "support-headset" ? 512 : 384}.webp`} alt="" width="512" height="341" loading="lazy" /></picture><h3>{step.title}</h3><p>{step.description}</p></article>)}</div><div className="requirements-note"><Icon name="i-shield" /><p>Sniper e Buy Now exigem mercado de transferências liberado e espaços na lista. O método Lance tem requisitos diferentes. Consulte as condições completas antes de pedir.</p></div></section>;
 }
 
 export function CredibilitySection() {
@@ -59,7 +60,8 @@ const questions = [
 ];
 
 export function FaqSection() {
-  return <section className="shell section-space faq-section" id="duvidas"><SectionHeading eyebrow="RESPOSTAS DIRETAS" title="Perguntas frequentes" description="Encontre as respostas para consultar coins, DMEs e serviços." index="04 — DÚVIDAS" /><div className="faq-list">{questions.map(([question, answer]) => <details key={question}><summary>{question}<Icon name="i-plus" /></summary><p>{answer}</p></details>)}</div></section>;
+  const topicIcons = ["i-coins", "i-bolt", "i-game", "i-card", "i-method-lance", "i-shield", "i-clock", "i-dme"];
+  return <section className="shell section-space faq-section" id="duvidas"><SectionHeading eyebrow="RESPOSTAS DIRETAS" title={<>Perguntas <em>frequentes</em></>} description="Encontre as respostas para consultar coins, DMEs e serviços." index="04 — DÚVIDAS" /><div className="faq-list">{questions.map(([question, answer], index) => <details key={question}><summary><Icon name={topicIcons[index]} className="faq-topic-icon" />{question}<Icon name="i-plus" /></summary><p>{answer}</p></details>)}</div></section>;
 }
 
 export function ContactBanner() {
